@@ -7,7 +7,7 @@
 
 [![Built for OpenClaw](https://img.shields.io/badge/Built%20for-OpenClaw-blue)](https://github.com/openclaw/openclaw)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
-[![Version](https://img.shields.io/badge/version-2.1.0-orange)](#)
+[![Version](https://img.shields.io/badge/version-2.2.0-orange)](#)
 
 ---
 

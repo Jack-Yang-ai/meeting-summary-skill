@@ -32,13 +32,31 @@ def load_pipeline(args):
     hf_token = args.hf_token or os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN") or ""
     model_id = args.model_id
 
+    # Strategy 1: try loading from local path (as a config file)
     if pipeline_path:
-        return Pipeline.from_pretrained(pipeline_path)
-    if hf_token:
-        return Pipeline.from_pretrained(model_id, token=hf_token)
+        config_file = pipeline_path
+        if os.path.isdir(pipeline_path):
+            config_file = os.path.join(pipeline_path, "config.yaml")
+        if os.path.isfile(config_file):
+            try:
+                return Pipeline.from_pretrained(config_file)
+            except Exception:
+                pass  # fall through to other strategies
+
+    # Strategy 2: try loading from HF hub (uses cache if available)
+    try:
+        if hf_token:
+            return Pipeline.from_pretrained(model_id, use_auth_token=hf_token)
+        else:
+            return Pipeline.from_pretrained(model_id)
+    except Exception:
+        pass
+
     raise RuntimeError(
-        "Pyannote pipeline is not available locally. Set PYANNOTE_PIPELINE_PATH to a local clone "
-        "or provide HF_TOKEN after accepting the pyannote/speaker-diarization-community-1 agreement."
+        "Pyannote pipeline is not available. Tried local path and HF hub.\n"
+        "Set PYANNOTE_PIPELINE_PATH to a local clone, or provide HF_TOKEN after "
+        "accepting the pyannote/speaker-diarization-community-1 agreement at "
+        "https://hf.co/pyannote/speaker-diarization-community-1"
     )
 
 

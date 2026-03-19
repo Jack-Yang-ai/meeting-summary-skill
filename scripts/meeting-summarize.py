@@ -687,7 +687,14 @@ def build_hint_profile(
         )
         suggested_speaker = best_name
         suggested_confidence = best_score
-        confidence = max(best_score, 0.7)
+        if best_score >= STRONG_MATCH_THRESHOLD or (
+            best_score >= MATCH_THRESHOLD and margin >= MATCH_MARGIN
+        ):
+            resolved_name = best_name
+            source = "voiceprint"
+            confidence = best_score
+        else:
+            confidence = max(best_score, 0.7)
     else:
         if aggregated_embedding is None:
             confidence_flags.append(
