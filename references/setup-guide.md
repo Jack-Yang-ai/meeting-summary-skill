@@ -56,11 +56,14 @@ sudo apt install libsndfile1
 
 ## Step 3: StepFun API Key (Required)
 
-The skill uses StepFun's ASR (speech-to-text) and LLM (speaker count estimation + summary generation).
+The skill uses StepFun's ASR and LLM models:
+
+- **ASR 转写**：`step-asr` 模型（文件上传接口）
+- **LLM**：`step-3.5-flash` 模型（说话人数估计 + 纪要生成）
 
 ### Get Your API Key
 
-1. Go to **https://platform.stepfun.com/**
+1. Go to **https://platform.stepfun.com/interface-key**
 2. Sign up / Log in
 3. Navigate to **API Keys** → **Create New Key**
 4. Copy the key
@@ -79,8 +82,8 @@ The scripts look for the key in this order:
 
 ### What It's Used For
 
-- **Step ASR** (`step-asr-1.1`): Transcribes audio to text via file upload API
-- **Step LLM** (`step-3.5-flash`): Estimates speaker count from transcript, generates meeting summary
+- **Step ASR** (`step-asr`): 通过文件上传接口做语音转文字
+- **Step LLM** (`step-3.5-flash`): 估计说话人数、生成结构化会议纪要
 
 ---
 
