@@ -1,28 +1,6 @@
 ---
 name: meeting-summary
-description: |
-  会议录音转结构化纪要的编排型 skill。支持 Step ASR 转写、pyannote 说话人分割、声纹实名匹配、结构化摘要生成，以及长录音的 chunk 化增量处理。
-
-  触发条件：
-  (1) 用户发送会议录音文件（mp3/wav/ogg/opus/m4a/flac）
-  (2) 用户说"总结会议"、"会议纪要"、"帮我总结录音"、"meeting summary"
-  (3) 用户说"注册声纹"、"记住我的声音"、"enroll voiceprint"
-  (4) 用户说"谁在说话"、"识别说话人"、"identify speaker"
-  (5) 用户发送音频文件并要求转写、标注说话人
-  (6) 用户要求先快速出纪要、再补 speaker 精度
-  (7) 用户要求参考历史纪要风格生成新的会议摘要
-
-  使用模型：
-  - ASR 转写：`step-asr`（文件上传接口）
-  - LLM（估人数 + 纪要生成）：`step-3.5-flash`（可通过环境变量 MEETING_SUMMARY_LLM_MODEL 覆盖）
-
-  依赖：
-  - StepFun API Key（ASR + LLM）— 申请地址 https://platform.stepfun.com/interface-key
-  - ffmpeg（音频预处理）
-  - Python: numpy, scipy, soundfile, onnxruntime
-  - 可选：pyannote.audio（独立 venv，需 PyTorch）
-  - 本地模型（wespeaker / pyannote）需从 https://huggingface.co/ 注册账号并获取权限后下载
-  - 详见 references/setup-guide.md
+description: "会议录音 → 结构化纪要。支持 Step ASR 转写、pyannote 说话人分割、声纹实名匹配、LLM 纪要生成，以及长录音 chunk 化增量处理。"
 version: 2.2.0
 tags:
   - meeting
@@ -38,6 +16,10 @@ tags:
 # Meeting Summary Skill
 
 把会议录音处理成**可交付的结构化纪要**。
+
+**触发条件**：用户发送录音文件（mp3/wav/ogg/opus/m4a/flac）、说"总结会议/会议纪要/帮我总结录音"、说"注册声纹/记住我的声音"、说"谁在说话/识别说话人"、要求先快速出纪要再补精度、要求参考历史纪要风格。
+
+**依赖**：StepFun API Key（[申请](https://platform.stepfun.com/interface-key)）、ffmpeg、Python (numpy, scipy, soundfile, onnxruntime)、可选 pyannote.audio（独立 venv + PyTorch + [HF](https://huggingface.co/) 账号）。详见 `{baseDir}/references/setup-guide.md`。
 
 ---
 
