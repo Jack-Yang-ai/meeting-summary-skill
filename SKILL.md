@@ -23,7 +23,7 @@ description: |
   - 可选：pyannote.audio（独立 venv，需 PyTorch）
   - 本地模型（wespeaker / pyannote）需从 https://huggingface.co/ 注册账号并获取权限后下载
   - 详见 references/setup-guide.md
-version: 2.0.0
+version: 2.1.0
 tags:
   - meeting
   - asr
