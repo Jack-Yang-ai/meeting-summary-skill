@@ -1,7 +1,7 @@
 ---
 name: meeting-summary
 description: "会议录音 → 结构化纪要。支持 Step ASR 转写、pyannote 说话人分割、声纹实名匹配、LLM 纪要生成，以及长录音 chunk 化增量处理。"
-version: 2.2.0
+version: 2.3.0
 tags:
   - meeting
   - asr
